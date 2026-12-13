@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>勇者採用試験 受験者登録</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DotGothic16&display=swap" rel="stylesheet">
+<style>
+:root{--wood1:#4a2e1b;--wood2:#3b2415;--p1:#ecd9ab;--p2:#d8bd84;--ink:#3a2410;--sub:#6b4a28;--edge:#5a3a1e;--brass:#c9a45a;--gold:#f2c14e;--err:#a3200f;--field:#fbf2d9;--leather:#7b4a22;--leather2:#5a3516;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--wood1:#32200f;--wood2:#26170b;--p1:#d9c595;--p2:#c1a66f;--field:#ecdcb4}}
+:root[data-theme="dark"]{--wood1:#32200f;--wood2:#26170b;--p1:#d9c595;--p2:#c1a66f;--field:#ecdcb4}
+*,*::before,*::after{box-sizing:border-box}
+html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;color:var(--ink);font-family:"DotGothic16","Hiragino Kaku Gothic ProN","Yu Gothic",sans-serif;line-height:1.7;background:repeating-linear-gradient(0deg,var(--wood1) 0 58px,var(--wood2) 58px 62px) fixed}
+main{max-width:30rem;margin:0 auto;padding:1rem 1rem 3rem}
+.bar{position:relative;display:flex;justify-content:flex-end;margin-bottom:.4rem}
+.menu{position:absolute;right:0;top:calc(100% + .2rem);z-index:10;min-width:10rem;padding:.3rem;background:linear-gradient(var(--p1),var(--p2));border:3px solid var(--edge);border-radius:6px;box-shadow:inset 0 0 0 2px var(--brass),0 4px 0 rgba(0,0,0,.5)}
+.menu button{display:block;width:100%;text-align:left;font:inherit;padding:.45rem .6rem;color:var(--ink);background:transparent;border:0;border-radius:4px;cursor:pointer}
+.menu button::before{content:"　"}
+.menu button[aria-checked="true"]{background:rgba(90,58,30,.2)}
+.menu button[aria-checked="true"]::before{content:"▶";color:var(--leather)}
+.lang{font:inherit;font-size:.95rem;padding:.3rem .8rem;color:#f7e6b8;background:linear-gradient(var(--leather),var(--leather2));border:2px solid var(--brass);border-radius:6px;cursor:pointer}
+.lang[aria-expanded="true"]{box-shadow:0 0 0 2px var(--gold)}
+h1{margin:.2rem 0 .1rem;text-align:center;font-weight:400;font-size:2rem;letter-spacing:.12em;color:var(--gold);text-shadow:3px 3px 0 #1c0f05}
+.sub{margin:0 0 1rem;text-align:center;color:#e5cfa0;letter-spacing:.3em}
+.circle{display:block;width:8.5rem;height:8.5rem;margin:0 auto 1rem;color:var(--gold);filter:drop-shadow(0 0 5px rgba(242,193,78,.7))}
+.circle.on{animation:spin 5s ease-in-out 1}
+@keyframes spin{to{transform:rotate(360deg)}}
+.win{background:linear-gradient(var(--p1),var(--p2));border:4px solid var(--edge);border-radius:6px;box-shadow:inset 0 0 0 2px var(--brass),0 5px 0 rgba(0,0,0,.5);padding:1.1rem;margin-bottom:1rem}
+label{display:block;margin-bottom:.25rem}
+label::before{content:"▶ ";color:var(--leather)}
+.hint{display:block;font-size:.8rem;color:var(--sub)}
+input,textarea{width:100%;font:inherit;font-size:1.15rem;padding:.6rem .7rem;margin-bottom:1rem;color:var(--ink);background:var(--field);border:3px solid var(--edge);border-radius:4px;caret-color:var(--ink)}
+textarea{resize:none;display:block}
+input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.gw{position:relative;margin-bottom:1rem}
+.gw input,.gw textarea{margin:0;position:relative;z-index:1}
+.gr{display:none;position:absolute;inset:0;z-index:0;padding:.6rem .7rem;border:3px solid var(--edge);border-radius:4px;background:var(--field);font-size:1.15rem;line-height:1.7;white-space:pre-wrap;overflow-wrap:anywhere;overflow:hidden;pointer-events:none}
+.lang-on .gr{display:block}
+.lang-on .gw input,.lang-on .gw textarea{color:transparent;background:transparent}
+.gl{display:inline-block;width:1em;height:1em;vertical-align:-.14em}
+.gl svg{width:100%;height:100%;stroke:currentColor;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.gl .f{fill:currentColor;stroke:none}
+.cmd{width:100%;font:inherit;font-size:1.2rem;letter-spacing:.2em;padding:.7rem;color:#f7e6b8;background:linear-gradient(var(--leather),var(--leather2));border:3px solid var(--brass);border-radius:6px;box-shadow:0 4px 0 #2b1707;text-shadow:1px 1px 0 #2b1707;cursor:pointer}
+.cmd:active{transform:translateY(3px);box-shadow:0 1px 0 #2b1707}
+.err{margin:-.4rem 0 .6rem;min-height:1.7em;color:var(--err)}
+.ttl{margin:-.2rem 0 .7rem;padding-bottom:.4rem;border-bottom:2px dotted var(--edge);font-size:1.3rem;letter-spacing:.3em;text-align:center}
+dl{margin:0}
+.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.35rem 0;border-bottom:1px dotted rgba(90,58,30,.5)}
+dt{color:var(--sub);flex:none}
+dd{margin:0;text-align:right;font-size:1.25rem;overflow-wrap:anywhere}
+.big{font-size:2.4rem;color:var(--leather);line-height:1.2}
+.tabs{display:flex;gap:.5rem;margin-bottom:.8rem}
+.tab{flex:1;font:inherit;padding:.5rem;color:#e5cfa0;background:rgba(0,0,0,.25);border:2px solid #b8996a;border-radius:6px;cursor:pointer}
+.tab[aria-selected="true"]{background:linear-gradient(var(--p1),var(--p2));color:var(--ink);border-color:var(--brass)}
+.redo{display:block;width:100%;margin-top:.4rem;padding:.6rem;font:inherit;font-size:1rem;color:#e5cfa0;background:transparent;border:2px dashed #b8996a;border-radius:6px;cursor:pointer}
+.redo small{display:block;font-size:.72rem;line-height:1.4}
+.ov{position:fixed;inset:0;z-index:20;display:flex;align-items:center;justify-content:center;padding:calc(1rem + env(safe-area-inset-top,0px)) 1rem calc(1rem + env(safe-area-inset-bottom,0px));background:rgba(20,10,3,.8)}
+.ovwin{width:100%;max-width:26rem;margin:0;text-align:center}
+.ovwin .ttl{color:var(--sub)}
+.ovwin .redo{color:var(--sub);border-color:var(--edge)}
+.kw{margin:0 0 1rem;font-size:2.6rem;line-height:1.4;color:var(--leather);overflow-wrap:anywhere}
+@media (prefers-reduced-motion:no-preference){.ovwin{animation:pop .35s ease-out}}
+@keyframes pop{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.circle.on{animation:none}}
+[hidden]{display:none}
+</style>
+</head>
+<body>
+<main>
+<div class="bar"><button type="button" id="lang" class="lang t" data-en="Language" aria-haspopup="menu" aria-expanded="false">言語切替</button>
+<div class="menu" id="menu" role="menu" hidden>
+<button type="button" role="menuitemradio" data-l="ja" aria-checked="true">日本語</button>
+<button type="button" role="menuitemradio" data-l="en" aria-checked="false">English</button>
+<button type="button" role="menuitemradio" data-l="mon" aria-checked="false">モンスター語</button>
+</div></div>
+<svg class="circle" id="circle" viewBox="0 0 100 100" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+<circle cx="50" cy="50" r="46"/><circle cx="50" cy="50" r="40" stroke-dasharray="2 3"/>
+<polygon points="50,12 83,69 17,69"/><polygon points="50,88 17,31 83,31"/><circle cx="50" cy="50" r="8"/>
+</svg>
+<h1 class="t" data-en="Hero Exam">勇者採用試験</h1>
+<p class="sub t" data-en="Registration">受験者登録</p>
+
+<section class="win" id="formPanel">
+<form id="form" novalidate>
+<label for="team" class="t" data-en="Team number">チーム番号</label>
+<input id="team" inputmode="numeric" pattern="[0-9]*" autocomplete="off" maxlength="3">
+<label for="name"><span class="t" data-en="Your name">受験者名</span><span class="hint t" data-en="A nickname is fine">ニックネームでもかまいません</span></label>
+<div class="gw"><div class="gr"><div class="gi"></div></div><input id="name" autocomplete="off" maxlength="20"></div>
+<p class="err t" id="err" role="alert"></p>
+<button class="cmd t" type="submit" data-en="Register">登録する</button>
+</form>
+</section>
+
+<section id="done" hidden>
+<div class="tabs" role="tablist">
+<button type="button" class="tab t" role="tab" id="tabA" aria-selected="true" data-en="Info">登録情報</button>
+<button type="button" class="tab t" role="tab" id="tabB" aria-selected="false" data-en="Memo">メモ</button>
+</div>
+<div id="pA">
+<div class="win">
+<div class="ttl t" data-en="Registered!">登録完了</div>
+<dl>
+<div class="row"><dt class="t" data-en="Team number">チーム番号</dt><dd class="big" id="tTeam"></dd></div>
+<div class="row"><dt class="t" data-en="Name">受験者名</dt><dd class="t" id="tName"></dd></div>
+</dl>
+</div>
+<button type="button" id="redo" class="redo"><span class="m t" data-en="Register again">登録をやり直す</span><small class="t" data-en="(Not part of the puzzles)">(謎には関係ありません)</small></button>
+<button type="button" id="back" class="redo t" data-en="Back" hidden>戻る</button>
+</div>
+<div id="pB" hidden>
+<div class="win">
+<div class="ttl t" data-en="Memo">メモ</div>
+<div class="gw" style="margin:0"><div class="gr"><div class="gi"></div></div><textarea id="memo" rows="10" maxlength="2000"></textarea></div>
+</div>
+</div>
+</section>
+</main>
+<div id="ov" class="ov" role="dialog" aria-modal="true" aria-label="キーワード" hidden>
+<div class="win ovwin"><div class="ttl t" data-en="Keyword">キーワード</div><p class="kw" id="ovKw"></p><button type="button" id="ovClose" class="redo t" data-en="Close">とじる</button></div>
+</div>
+<script>
+(function(){
+var KEY="yuusha-ticket",LK="yuusha-lang",MK_="yuusha-memo",lang="ja";
+function $(i){return document.getElementById(i);}
+function esc(s){return s.replace(/[&<>]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;"}[c];});}
+/* ---- 独自言語：行（あ・か・さ…）で形、母音で点の位置が決まる ---- */
+var ROW=["あいうえお","かきくけこ","さしすせそ","たちつてと","なにぬねの","はひふへほ","まみむめも","や ゆ よ","らりるれろ","わ   を"];
+var SH=["M12 4a8 8 0 1 0 0 16a8 8 0 1 0 0-16","M5 5h14v14H5z","M12 4l8 15H4z","M12 4v16M4 12h16","M5 5l14 14M19 5L5 19","M12 3l8 9-8 9-8-9z","M4 8l4 8 4-8 4 8 4-8","M4 7h16M4 12h16M4 17h16","M4 17a8 8 0 0 1 16 0","M5 5h14L5 19h14z"];
+var PT=[[3,3],[21,3],[3,21],[21,21],[12,21.5]];
+var SM={"ぁ":"あ","ぃ":"い","ぅ":"う","ぇ":"え","ぉ":"お","っ":"つ","ゃ":"や","ゅ":"ゆ","ょ":"よ","ゎ":"わ"};
+function gly(c,mk){
+if(c<"\u3041"||c>"\u3093")return "";
+var sm=SM[c];if(sm)c=sm;
+var p="",v=-1,inner;
+if(c==="ん"){p="M6 4v16l12-16v16";}
+else{for(var r=0;r<10;r++){var k=ROW[r].indexOf(c);if(k>=0){p=SH[r];v=k;break;}}if(v<0)return "";}
+inner='<path d="'+p+'"/>'+(v>=0?'<circle class="f" cx="'+PT[v][0]+'" cy="'+PT[v][1]+'" r="2.8"/>':"");
+if(sm)inner='<g transform="translate(3.6,7.2) scale(.7)">'+inner+'</g>';
+return '<span class="gl"><svg viewBox="0 0 30 30" aria-hidden="true"><g transform="translate(2,5)">'+inner+'</g>'+
+(mk==="\u3099"?'<path d="M21.5 5l2.2-4 2.2 4M25.7 5l2.2-4 2.2 4"/>':mk==="\u309a"?'<path d="M26 1l3.2 4.8h-6.4z"/>':"")+'</svg></span>';
+}
+function conv(text){
+var t=text.normalize("NFD"),out="",i=0;
+while(i<t.length){var c=t.charAt(i),n=t.charAt(i+1),mk="";
+if(n==="\u3099"||n==="\u309a"){mk=n;i++;}
+out+=gly(c,mk)||esc(c);i++;}
+return out;
+}
+function paint(e){var s=e.dataset.s||"";e.innerHTML=lang==="mon"?conv(s):(lang==="en"&&e.dataset.en?esc(e.dataset.en):esc(s));}
+function setT(e,s,en){e.dataset.s=s;if(en)e.dataset.en=en;else delete e.dataset.en;paint(e);}
+function sync(w){
+var el=w.querySelector("input,textarea"),gi=w.querySelector(".gi");
+gi.innerHTML=conv(el.value)+"\u200b";
+gi.style.transform="translateY(-"+(el.scrollTop||0)+"px)";
+}
+var gws=document.querySelectorAll(".gw");
+Array.prototype.forEach.call(gws,function(w){
+var el=w.querySelector("input,textarea");
+el.addEventListener("input",function(){sync(w);});
+el.addEventListener("scroll",function(){sync(w);});
+});
+Array.prototype.forEach.call(document.querySelectorAll(".t"),function(e){e.dataset.s=e.textContent;});
+function setLang(l){
+lang=l;document.body.classList.toggle("lang-on",l==="mon");
+document.documentElement.lang=l==="en"?"en":"ja";
+Array.prototype.forEach.call(document.querySelectorAll("#menu button"),function(b){b.setAttribute("aria-checked",b.dataset.l===l?"true":"false");});
+try{localStorage.setItem(LK,l);}catch(e){}
+Array.prototype.forEach.call(document.querySelectorAll(".t"),paint);
+Array.prototype.forEach.call(gws,sync);
+}
+function menu(open){$("menu").hidden=!open;$("lang").setAttribute("aria-expanded",open?"true":"false");}
+$("lang").addEventListener("click",function(ev){ev.stopPropagation();menu($("menu").hidden);});
+$("menu").addEventListener("click",function(ev){var b=ev.target.closest("button");if(b){setLang(b.dataset.l);menu(false);}});
+document.addEventListener("click",function(){menu(false);});
+document.addEventListener("keydown",function(ev){if(ev.key==="Escape")menu(false);});
+/* ---- 登録 ---- */
+var form=$("form"),err=$("err");
+function show(d){
+$("tTeam").textContent=d.team;
+setT($("tName"),d.name);
+$("formPanel").hidden=true;$("done").hidden=false;
+}
+form.addEventListener("submit",function(ev){
+ev.preventDefault();
+var team=$("team").value.trim(),name=$("name").value.trim();
+if(!/^[0-9]{1,3}$/.test(team)||!name){setT(err,"チーム番号（数字）と受験者名を入力してください。","Enter a team number (digits) and your name.");return;}
+var d={team:team,name:name};
+try{localStorage.setItem(KEY,JSON.stringify(d));}catch(e){}
+$("circle").classList.add("on");
+show(d);
+});
+/* ---- ページ切り替え（登録情報 / メモ） ---- */
+function tab(b){
+$("pA").hidden=b;$("pB").hidden=!b;
+$("tabA").setAttribute("aria-selected",b?"false":"true");
+$("tabB").setAttribute("aria-selected",b?"true":"false");
+if(b)sync($("memo").parentNode);
+}
+$("tabA").addEventListener("click",function(){tab(false);});
+$("tabB").addEventListener("click",function(){tab(true);});
+$("memo").addEventListener("input",function(){try{localStorage.setItem(MK_,this.value);}catch(e){}});
+/* ---- やり直し ---- */
+var redo=$("redo"),back=$("back"),m=redo.querySelector(".m");
+redo.addEventListener("click",function(){
+if(!redo.dataset.ask){redo.dataset.ask="1";setT(m,"本当にやり直す（もう一度タップ）","Tap again to confirm");back.hidden=false;return;}
+delete redo.dataset.ask;setT(m,"登録をやり直す","Register again");back.hidden=true;
+try{localStorage.removeItem(KEY);}catch(e){}
+$("team").value="";$("name").value="";sync($("name").parentNode);setT(err,"");
+$("circle").classList.remove("on");tab(false);
+$("done").hidden=true;$("formPanel").hidden=false;
+});
+back.addEventListener("click",function(){delete redo.dataset.ask;setT(m,"登録をやり直す","Register again");back.hidden=true;});
+/* ---- キーワード表示 ---- */
+var K={"k7m2q9":"ユウレイ"},ov=$("ov");
+function ovShow(){var id="";try{id=decodeURIComponent(location.hash.replace(/^#/,""));}catch(e){}
+if(Object.prototype.hasOwnProperty.call(K,id)){$("ovKw").textContent=K[id];ov.hidden=false;$("ovClose").focus();}else{ov.hidden=true;}}
+$("ovClose").addEventListener("click",function(){ov.hidden=true;});
+window.addEventListener("hashchange",ovShow);ovShow();
+/* ---- 復元 ---- */
+try{var s=localStorage.getItem(KEY);if(s){var d=JSON.parse(s);if(d&&d.team&&d.name)show(d);}}catch(e){}
+try{var mm=localStorage.getItem(MK_);if(mm)$("memo").value=mm;}catch(e){}
+try{var sl=localStorage.getItem(LK);if(sl==="1"||sl==="mon")setLang("mon");else if(sl==="en")setLang("en");}catch(e){}
+})();
+</script>
+</body>
+</html>
